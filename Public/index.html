@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CocoaCare | AI for Cocoa Farming</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2d4a22',
+                        secondary: '#588157',
+                        accent: '#a3b18a',
+                        light: '#dad7cd'
+                    }, 
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    
+</head>
+
+<body class="bg-white text-gray-800">
+
+<!-- ================= NAVBAR ================= -->
+<header class="fixed w-full bg-white/90 backdrop-blur shadow-sm z-50">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+        <div class="flex items-center space-x-2">
+            <div class="bg-primary p-2 rounded-lg">
+                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04m17.236 0a11.955 11.955 0 00-11.72 8.795l-1.027 3.424a1.778 1.778 0 003.365 1.077l1.027-3.424a11.952 11.952 0 008.355-8.89z"/></svg>
+            </div>
+            <h1 class="text-2xl font-bold text-primary">CocoaCare</h1>
+        </div>
+
+        <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+            <a href="/" class="hover:text-primary">Home</a>
+            <a href="/features" class="hover:text-primary">Features</a>
+            <a href="/how-it-works" class="hover:text-primary">How It Works</a>
+            <a href="/about" class="hover:text-primary">About</a>
+            <a href="/auth/login"
+               class="bg-primary text-white px-5 py-2 rounded-md hover:bg-secondary transition">
+                Login
+            </a>
+        </nav>
+
+        <button id="menu-btn" class="md:hidden">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2"
+                 viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden bg-white border-t md:hidden">
+        <a href="/" class="block px-4 py-3 hover:bg-gray-50">Home</a>
+        <a href="/features" class="block px-4 py-3 hover:bg-gray-50">Features</a>
+        <a href="/how-it-works" class="block px-4 py-3 hover:bg-gray-50">How It Works</a>
+        <a href="/about" class="block px-4 py-3 hover:bg-gray-50">About</a>
+        <a href="/auth/login" class="block px-4 py-3 text-primary font-semibold">
+            Login
+        </a>
+    </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="pt-32 pb-24 bg-gradient-to-br from-light via-accent to-secondary">
+    <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-2 gap-14 items-center">
+
+        <div>
+            <span class="inline-block mb-4 px-4 py-1 text-sm rounded-full bg-white text-primary font-medium">
+                AI-Powered Precision Agriculture
+            </span>
+
+            <h2 class="text-4xl md:text-5xl font-bold leading-tight mb-6">
+                Smarter Cocoa Farming,<br class="hidden sm:block">
+                Powered by Artificial Intelligence
+            </h2>
+
+            <p class="text-gray-700 text-lg mb-8">
+                CocoaCare helps cocoa farmers detect diseases, pests, and nutrient
+                deficiencies early — with clear recommendations in local languages.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4">
+                <a href="/auth/register"
+                   class="bg-primary text-white px-7 py-3 rounded-md font-medium hover:bg-secondary transition">
+                    Get Started
+                </a>
+                <a href="/how-it-works"
+                   class="bg-white text-primary px-7 py-3 rounded-md font-medium border hover:bg-light transition">
+                    See How It Works
+                </a>
+            </div>
+        </div>
+
+        <div class="relative hidden md:block">
+            <div class="absolute -top-6 -left-6 w-full h-full bg-primary/20 rounded-2xl"></div>
+            <img src="/static/images/cocoa-farm.jpg"
+                 alt="Cocoa Farm"
+                 class="relative rounded-2xl shadow-xl">
+            <div class="absolute top-1/4 left-1/4 w-32 h-32 border-2 border-accent border-dashed animate-pulse flex items-center justify-center">
+            <span class="bg-accent text-white text-[10px] px-2 py-0.5 absolute -top-3">AI DETECT: Healthy</span>
+        </div>
+        </div>
+    </div>
+</section>
+
+
+<section class="py-12 bg-primary text-white">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div>
+                <div class="text-3xl font-bold mb-1">95%+</div>
+                <div class="text-xs uppercase opacity-70 tracking-widest">Model Accuracy</div> [cite: 49]
+            </div>
+            <div>
+                <div class="text-3xl font-bold mb-1">15-25%</div>
+                <div class="text-xs uppercase opacity-70 tracking-widest">Yield Increase</div> 
+            </div>
+            <div>
+                <div class="text-3xl font-bold mb-1">250k</div>
+                <div class="text-xs uppercase opacity-70 tracking-widest">Training Images</div> [cite: 28]
+            </div>
+            <div>
+                <div class="text-3xl font-bold mb-1">Offline</div>
+                <div class="text-xs uppercase opacity-70 tracking-widest">Access Mode</div> [cite: 25]
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<!-- ================= FEATURES ================= -->
+<section class="py-24">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="text-center mb-16">
+            <h3 class="text-3xl font-bold mb-4">What CocoaCare Offers</h3>
+            <p class="text-gray-600 max-w-2xl mx-auto">
+                Designed specifically for smallholder cocoa farmers in low-connectivity environments.
+            </p>
+        </div>
+
+        <div class="grid gap-10 md:grid-cols-3">
+            <!-- Card -->
+            <div class="p-8 rounded-2xl border hover:shadow-xl transition">
+                <div class="w-12 h-12 bg-primary/10 text-primary flex items-center justify-center rounded-lg mb-6">
+                    🌿
+                </div>
+                <h4 class="text-xl font-semibold mb-3">AI Crop Diagnosis</h4>
+                <p class="text-gray-600">
+                    Upload a photo and let AI detect pests, diseases, and deficiencies in seconds.
+                </p>
+            </div>
+
+            <div class="p-8 rounded-2xl border hover:shadow-xl transition">
+                <div class="w-12 h-12 bg-primary/10 text-primary flex items-center justify-center rounded-lg mb-6">
+                    🗣️
+                </div>
+                <h4 class="text-xl font-semibold mb-3">Local Language Guidance</h4>
+                <p class="text-gray-600">
+                    Receive advice in Yoruba, Hausa, or Igbo through text and voice.
+                </p>
+            </div>
+
+            <div class="p-8 rounded-2xl border hover:shadow-xl transition">
+                <div class="w-12 h-12 bg-primary/10 text-primary flex items-center justify-center rounded-lg mb-6">
+                    📊
+                </div>
+                <h4 class="text-xl font-semibold mb-3">Smart Recommendations</h4>
+                <p class="text-gray-600">
+                    Actionable treatment plans tailored to weather, crop stage, and severity.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section class="py-24 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4">
+        <h3 class="text-3xl font-bold text-center mb-16">How It Works</h3>
+
+        <div class="grid gap-12 md:grid-cols-3 text-center">
+            <div>
+                <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-primary text-white flex items-center justify-center text-2xl">
+                    1
+                </div>
+                <p class="font-medium">Capture or upload cocoa plant image</p>
+            </div>
+
+            <div>
+                <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-primary text-white flex items-center justify-center text-2xl">
+                    2
+                </div>
+                <p class="font-medium">AI analyzes the image securely</p>
+            </div>
+
+            <div>
+                <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-primary text-white flex items-center justify-center text-2xl">
+                    3
+                </div>
+                <p class="font-medium">Get instant recommendations</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="py-24 bg-primary text-white">
+    <div class="max-w-5xl mx-auto px-4 text-center">
+        <h3 class="text-3xl md:text-4xl font-bold mb-6">
+            Transform Your Cocoa Farm with AI
+        </h3>
+        <p class="text-lg mb-8 opacity-90">
+            Join thousands of farmers improving yield and sustainability with CocoaCare.
+        </p>
+        <a href="/auth/register"
+           class="inline-block bg-white text-primary px-10 py-3 rounded-md font-semibold hover:bg-light transition">
+            Create Free Account
+        </a>
+    </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="bg-gray-900 text-gray-300 pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-4 grid gap-10 md:grid-cols-4">
+
+        <div>
+            <h4 class="text-white font-bold text-xl mb-4">CocoaCare</h4>
+            <p class="text-sm">
+                AI-driven platform improving cocoa productivity,
+                farmer income, and sustainability.
+            </p>
+        </div>
+
+        <div>
+            <h5 class="text-white font-semibold mb-4">Platform</h5>
+            <ul class="space-y-2 text-sm">
+                <li><a href="/features" class="hover:text-white">Features</a></li>
+                <li><a href="/how-it-works" class="hover:text-white">How It Works</a></li>
+                <li><a href="/about" class="hover:text-white">About</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h5 class="text-white font-semibold mb-4">Support</h5>
+            <ul class="space-y-2 text-sm">
+                <li><a href="/contact" class="hover:text-white">Contact</a></li>
+                <li><a href="/privacy-policy" class="hover:text-white">Privacy Policy</a></li>
+                <li><a href="/terms" class="hover:text-white">Terms & Conditions</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h5 class="text-white font-semibold mb-4">Get Started</h5>
+            <p class="text-sm mb-4">Ready to improve your cocoa farm?</p>
+            <a href="/auth/register"
+               class="inline-block bg-primary px-5 py-2 rounded-md text-white hover:bg-secondary transition">
+                Register
+            </a>
+        </div>
+    </div>
+
+    <div class="border-t border-gray-700 mt-12 pt-6 text-center text-sm">
+        © 2026 CocoaCare. All rights reserved.
+    </div>
+</footer>
+
+<!-- ================= JS ================= -->
+<script>
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+    });
+</script>
+
+</body>
+</html>

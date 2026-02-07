@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Diagnosis Result | CocoaCare</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3a5a40',
+                        secondary: '#588157',
+                        accent: '#a3b18a',
+                        light: '#dad7cd'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-gray-100 text-gray-800">
+
+<!-- ================= NAVBAR ================= -->
+<header class="fixed w-full bg-white/90 backdrop-blur shadow-sm z-50">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+        <div class="flex items-center space-x-2">
+            <span class="w-3 h-3 bg-primary rounded-full"></span>
+            <h1 class="text-2xl font-bold text-primary">CocoaCare</h1>
+        </div>
+
+        <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+            <a href="/farmer/dashboard" class="hover:text-primary">Dashboard</a>
+            <a href="/farmer/diagnose" class="text-primary font-semibold">Diagnose</a>
+            <a href="/farmer/history" class="hover:text-primary">History</a>
+            <a href="/farmer/weather" class="hover:text-primary">Weather</a>
+            <a href="/farmer/settings" class="hover:text-primary">Profile</a>
+            <form method="POST" action="/auth/logout">
+                <button class="bg-primary text-white px-4 py-2 rounded-md hover:bg-secondary">
+                    Logout
+                </button>
+            </form>
+        </nav>
+
+        <button id="menu-btn" class="md:hidden">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2"
+                 viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden bg-white border-t md:hidden">
+        <a href="/farmer/dashboard" class="block px-4 py-3 hover:bg-gray-50">Dashboard</a>
+        <a href="/farmer/diagnose" class="block px-4 py-3 font-semibold text-primary">Diagnose</a>
+        <a href="/farmer/history" class="block px-4 py-3 hover:bg-gray-50">History</a>
+        <a href="/farmer/weather" class="block px-4 py-3 hover:bg-gray-50">Weather</a>
+        <a href="/farmer/settings" class="block px-4 py-3 hover:bg-gray-50">Profile</a>
+    </div>
+</header>
+
+<!-- ================= RESULT CONTENT ================= -->
+<main class="pt-32 pb-20 max-w-6xl mx-auto px-4">
+
+    <!-- Page Header -->
+    <div class="mb-10">
+        <h2 class="text-3xl font-bold mb-2">
+            Diagnosis Result
+        </h2>
+        <p class="text-gray-600">
+            AI-based analysis of your uploaded cocoa plant image.
+        </p>
+    </div>
+
+    <!-- Main Grid -->
+    <section class="grid gap-10 lg:grid-cols-2 mb-12">
+
+        <!-- Image & Overlay -->
+        <div class="bg-white p-6 rounded-2xl shadow">
+            <h3 class="text-xl font-semibold mb-4">Analyzed Image</h3>
+
+            <img src="/static/sample-diagnosis.jpg"
+                 alt="Uploaded Plant"
+                 class="w-full rounded-lg shadow-md mb-4">
+
+            <p class="text-sm text-gray-500">
+                Image processed using CNN-based disease detection model.
+            </p>
+        </div>
+
+        <!-- Diagnosis Summary -->
+        <div class="bg-white p-6 rounded-2xl shadow">
+            <h3 class="text-xl font-semibold mb-6">Diagnosis Summary</h3>
+
+            <div class="space-y-5">
+
+                <div>
+                    <p class="text-sm text-gray-500">Detected Condition</p>
+                    <p class="text-2xl font-bold text-red-600">
+                        Black Pod Disease
+                    </p>
+                </div>
+
+                <div>
+                    <p class="text-sm text-gray-500">Confidence Level</p>
+                    <div class="w-full bg-gray-200 rounded-full h-3 mt-2">
+                        <div class="bg-green-600 h-3 rounded-full" style="width: 92%;"></div>
+                    </div>
+                    <p class="text-sm mt-1 text-gray-600">92% confidence</p>
+                </div>
+
+                <div>
+                    <p class="text-sm text-gray-500">Severity</p>
+                    <span class="inline-block mt-1 px-4 py-1 rounded-full bg-red-100 text-red-700 font-medium">
+                        High Severity
+                    </span>
+                </div>
+
+                <div>
+                    <p class="text-sm text-gray-500">Detected On</p>
+                    <p class="font-medium">14 January 2026</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Recommendations -->
+    <section class="bg-white p-8 rounded-2xl shadow mb-10">
+        <h3 class="text-2xl font-semibold mb-4">Recommended Actions</h3>
+
+        <ul class="space-y-4 text-gray-700">
+            <li class="flex items-start space-x-3">
+                <span class="text-green-600 text-xl">✔</span>
+                <p>Remove infected pods immediately to prevent spread.</p>
+            </li>
+            <li class="flex items-start space-x-3">
+                <span class="text-green-600 text-xl">✔</span>
+                <p>Apply approved fungicide within 48 hours.</p>
+            </li>
+            <li class="flex items-start space-x-3">
+                <span class="text-green-600 text-xl">✔</span>
+                <p>Improve field sanitation and drainage.</p>
+            </li>
+        </ul>
+    </section>
+
+    <!-- Disclaimer -->
+    <section class="bg-light p-6 rounded-xl text-sm text-gray-700 mb-12">
+        <p>
+            ⚠️ This diagnosis is generated by an AI model and should be used as
+            decision support. For severe or persistent cases, consult an
+            agricultural extension officer.
+        </p>
+    </section>
+
+    <!-- Actions -->
+    <section class="flex flex-col md:flex-row gap-4 justify-center">
+        <a href="/farmer/diagnose"
+           class="bg-primary text-white px-8 py-3 rounded-md text-center hover:bg-secondary transition">
+            Diagnose Another Image
+        </a>
+
+        <a href="/farmer/history"
+           class="border border-primary text-primary px-8 py-3 rounded-md text-center hover:bg-primary hover:text-white transition">
+            View Diagnosis History
+        </a>
+    </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="bg-gray-900 text-gray-300 pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-4 grid gap-10 md:grid-cols-4">
+        <div>
+            <h4 class="text-white font-bold text-xl mb-4">CocoaCare</h4>
+            <p class="text-sm">
+                AI-driven platform improving cocoa productivity and sustainability.
+            </p>
+        </div>
+
+        <div>
+            <h5 class="text-white font-semibold mb-4">Platform</h5>
+            <ul class="space-y-2 text-sm">
+                <li><a href="/features" class="hover:text-white">Features</a></li>
+                <li><a href="/about" class="hover:text-white">About</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h5 class="text-white font-semibold mb-4">Support</h5>
+            <ul class="space-y-2 text-sm">
+                <li><a href="/contact" class="hover:text-white">Contact</a></li>
+                <li><a href="/privacy-policy" class="hover:text-white">Privacy</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h5 class="text-white font-semibold mb-4">Account</h5>
+            <a href="/farmer/settings"
+               class="inline-block bg-primary px-5 py-2 rounded-md text-white hover:bg-secondary transition">
+                Profile Settings
+            </a>
+        </div>
+    </div>
+
+    <div class="border-t border-gray-700 mt-12 pt-6 text-center text-sm">
+        © 2026 CocoaCare. All rights reserved.
+    </div>
+</footer>
+
+<!-- ================= JS ================= -->
+<script>
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How it Works | CocoaCare</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2d4a22',
+                        accent: '#d97706',
+                        background: '#fcfaf7',
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-slate-900 font-sans">
+
+<header class="bg-white/80 backdrop-blur-md border-b border-stone-200 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+        <a href="/" class="flex items-center space-x-3">
+            <div class="bg-primary p-2 rounded-lg text-white">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <h1 class="text-xl font-bold text-primary tracking-tight">CocoaCare</h1>
+        </a>
+        <nav class="hidden md:flex space-x-8 text-sm font-semibold text-stone-600">
+            <a href="/" class="hover:text-primary transition">Home</a>
+            <a href="/about" class="hover:text-primary transition">About</a>
+            <a href="/features" class="hover:text-primary transition">Features</a>
+            <a href="/auth/register" class="text-primary border-b-2 border-primary">Get Started</a>
+        </nav>
+    </div>
+</header>
+
+<section class="py-16 md:py-24">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+        <span class="text-accent font-bold uppercase tracking-widest text-xs">Simplicity Meets AI</span>
+        <h2 class="text-4xl md:text-5xl font-black text-primary mt-4 mb-6">Four Steps to a Healthier Farm</h2>
+        <p class="text-lg text-stone-600 leading-relaxed">
+            We’ve designed CocoaCare to be intuitive. From capturing a photo to receiving expert advice in your local language, the process takes less than 15 seconds.
+        </p>
+    </div>
+</section>
+
+<section class="pb-24 max-w-7xl mx-auto px-6">
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        
+        <div class="relative p-8 bg-white rounded-3xl border border-stone-100 shadow-sm hover:shadow-md transition">
+            <div class="absolute -top-4 -left-4 w-12 h-12 bg-accent text-white rounded-full flex items-center justify-center font-bold text-xl">1</div>
+            <div class="mb-6 text-4xl">📸</div>
+            <h3 class="text-xl font-bold mb-3">Capture</h3>
+            <p class="text-sm text-stone-500 leading-relaxed">Take a clear photo of the affected cocoa pod or leaf using the CocoaCare app.</p>
+        </div>
+
+        <div class="relative p-8 bg-white rounded-3xl border border-stone-100 shadow-sm hover:shadow-md transition">
+            <div class="absolute -top-4 -left-4 w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center font-bold text-xl">2</div>
+            <div class="mb-6 text-4xl">🧠</div>
+            <h3 class="text-xl font-bold mb-3">AI Analysis</h3>
+            <p class="text-sm text-stone-500 leading-relaxed">Our CNN models identify pests, diseases, or nutrient deficiencies instantly.</p>
+        </div>
+
+        <div class="relative p-8 bg-white rounded-3xl border border-stone-100 shadow-sm hover:shadow-md transition">
+            <div class="absolute -top-4 -left-4 w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center font-bold text-xl">3</div>
+            <div class="mb-6 text-4xl">🔊</div>
+            <h3 class="text-xl font-bold mb-3">Local Insight</h3>
+            <p class="text-sm text-stone-500 leading-relaxed">Receive the diagnosis in Yoruba, Hausa, or Igbo via text or voice note.</p>
+        </div>
+
+        <div class="relative p-8 bg-white rounded-3xl border border-stone-100 shadow-sm hover:shadow-md transition">
+            <div class="absolute -top-4 -left-4 w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center font-bold text-xl">4</div>
+            <div class="mb-6 text-4xl">🚜</div>
+            <h3 class="text-xl font-bold mb-3">Take Action</h3>
+            <p class="text-sm text-stone-500 leading-relaxed">Follow the step-by-step treatment plan to save your crop and improve yield.</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="py-24 bg-stone-900 text-white rounded-[3rem] mx-4 mb-24 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-8 grid lg:grid-cols-2 gap-16 items-center">
+        <div>
+            <h3 class="text-3xl font-bold mb-8">The Technology Behind the App</h3>
+            <div class="space-y-8">
+                <div class="flex items-start space-x-4">
+                    <div class="w-10 h-10 bg-accent rounded-lg flex-shrink-0 flex items-center justify-center font-bold">A</div>
+                    <div>
+                        <h4 class="font-bold text-lg">Image Processing (CNN)</h4>
+                        <p class="text-stone-400 text-sm mt-1">We use <strong>Faster R-CNN</strong> and <strong>U-Net</strong> architectures to detect and segment infected areas on the cocoa plant with 95%+ accuracy.</p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-4">
+                    <div class="w-10 h-10 bg-accent rounded-lg flex-shrink-0 flex items-center justify-center font-bold">B</div>
+                    <div>
+                        <h4 class="font-bold text-lg">Natural Language Processing</h4>
+                        <p class="text-stone-400 text-sm mt-1">Our NLP engine translates complex agronomic data into local dialects, ensuring no farmer is left behind by technical jargon.</p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-4">
+                    <div class="w-10 h-10 bg-accent rounded-lg flex-shrink-0 flex items-center justify-center font-bold">C</div>
+                    <div>
+                        <h4 class="font-bold text-lg">Cloud-Edge Hybrid</h4>
+                        <p class="text-stone-400 text-sm mt-1">Images are processed on high-performance GPU servers, with cached results available for offline viewing in remote farm locations.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="relative">
+            
+            <div class="aspect-square bg-stone-800 rounded-full flex items-center justify-center border-4 border-stone-700 relative overflow-hidden">
+                <div class="absolute inset-0 opacity-20">
+                    <svg class="w-full h-full" viewBox="0 0 100 100">
+                        <path d="M10,50 Q50,10 90,50 T10,50" fill="none" stroke="currentColor" stroke-width="0.5" class="animate-pulse"/>
+                    </svg>
+                </div>
+                <div class="text-center z-10">
+                    <div class="text-accent text-5xl font-black mb-2">95.4%</div>
+                    <div class="text-xs uppercase tracking-tighter opacity-60">Detection Confidence</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-20 text-center max-w-4xl mx-auto px-6">
+    <h3 class="text-3xl font-bold mb-6 text-primary">Ready to Protect Your Harvest?</h3>
+    <p class="text-stone-600 mb-10">Join the thousands of Nigerian cocoa farmers using CocoaCare to ensure a sustainable future for their families.</p>
+    <div class="flex flex-col sm:flex-row justify-center gap-4">
+        <a href="/auth/register" class="bg-primary text-white px-10 py-4 rounded-xl font-bold shadow-lg hover:bg-stone-800 transition">Create Account</a>
+        <a href="/contact" class="bg-white text-stone-700 border border-stone-200 px-10 py-4 rounded-xl font-bold hover:bg-stone-50 transition">Speak to an Agent</a>
+    </div>
+</section>
+
+<footer class="bg-white py-12 border-t border-stone-100">
+    <div class="max-w-7xl mx-auto px-6 text-center text-stone-400 text-xs">
+        &copy; 2026 CocoaCare. Powered by Artificial Intelligence for Agricultural Sustainability.
+    </div>
+</footer>
+
+</body>
+</html>

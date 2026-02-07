@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recommendations | CocoaCare</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3a5a40',
+                        secondary: '#588157',
+                        accent: '#a3b18a',
+                        light: '#dad7cd'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-gray-100 text-gray-800">
+
+<!-- ================= NAVBAR ================= -->
+<header class="fixed w-full bg-white/90 backdrop-blur shadow-sm z-50">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+        <div class="flex items-center space-x-2">
+            <span class="w-3 h-3 bg-primary rounded-full"></span>
+            <h1 class="text-2xl font-bold text-primary">CocoaCare</h1>
+        </div>
+
+        <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+            <a href="/farmer/dashboard" class="hover:text-primary">Dashboard</a>
+            <a href="/farmer/diagnose" class="hover:text-primary">Diagnose</a>
+            <a href="/farmer/history" class="hover:text-primary">History</a>
+            <a href="/farmer/weather" class="hover:text-primary">Weather</a>
+            <a href="/farmer/settings" class="hover:text-primary">Profile</a>
+            <form method="POST" action="/auth/logout">
+                <button class="bg-primary text-white px-4 py-2 rounded-md hover:bg-secondary">
+                    Logout
+                </button>
+            </form>
+        </nav>
+
+        <button id="menu-btn" class="md:hidden">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2"
+                 viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden bg-white border-t md:hidden">
+        <a href="/farmer/dashboard" class="block px-4 py-3 hover:bg-gray-50">Dashboard</a>
+        <a href="/farmer/diagnose" class="block px-4 py-3 hover:bg-gray-50">Diagnose</a>
+        <a href="/farmer/history" class="block px-4 py-3 hover:bg-gray-50">History</a>
+        <a href="/farmer/weather" class="block px-4 py-3 hover:bg-gray-50">Weather</a>
+        <a href="/farmer/settings" class="block px-4 py-3 hover:bg-gray-50">Profile</a>
+    </div>
+</header>
+
+<!-- ================= CONTENT ================= -->
+<main class="pt-32 pb-20 max-w-6xl mx-auto px-4">
+
+    <!-- Header -->
+    <div class="mb-10">
+        <h2 class="text-3xl font-bold mb-2">Recommended Actions</h2>
+        <p class="text-gray-600">
+            Practical steps to manage the detected condition and protect your farm.
+        </p>
+    </div>
+
+    <!-- Diagnosis Summary -->
+    <section class="bg-white p-6 rounded-xl shadow mb-10">
+        <h3 class="text-xl font-semibold mb-4">Diagnosis Overview</h3>
+
+        <div class="grid gap-4 md:grid-cols-3 text-sm">
+            <div>
+                <p class="text-gray-500">Condition</p>
+                <p class="font-semibold text-red-600">Black Pod Disease</p>
+            </div>
+            <div>
+                <p class="text-gray-500">Severity</p>
+                <p class="font-semibold">High</p>
+            </div>
+            <div>
+                <p class="text-gray-500">Confidence</p>
+                <p class="font-semibold">92%</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Immediate Actions -->
+    <section class="bg-white p-8 rounded-2xl shadow mb-10">
+        <h3 class="text-2xl font-semibold mb-6 text-red-600">
+            🚨 Immediate Actions (Next 48 Hours)
+        </h3>
+
+        <ul class="space-y-4">
+            <li class="flex gap-3">
+                <span class="text-green-600 font-bold">✔</span>
+                <p>Remove and destroy all infected pods away from the farm.</p>
+            </li>
+            <li class="flex gap-3">
+                <span class="text-green-600 font-bold">✔</span>
+                <p>Apply recommended fungicide following label instructions.</p>
+            </li>
+            <li class="flex gap-3">
+                <span class="text-green-600 font-bold">✔</span>
+                <p>Avoid harvesting healthy pods from affected trees.</p>
+            </li>
+        </ul>
+    </section>
+
+    <!-- Short-Term Actions -->
+    <section class="bg-white p-8 rounded-2xl shadow mb-10">
+        <h3 class="text-2xl font-semibold mb-6 text-yellow-600">
+            ⏳ Short-Term Farm Management
+        </h3>
+
+        <ul class="space-y-4">
+            <li class="flex gap-3">
+                <span class="text-green-600 font-bold">✔</span>
+                <p>Improve drainage to reduce excess moisture.</p>
+            </li>
+            <li class="flex gap-3">
+                <span class="text-green-600 font-bold">✔</span>
+                <p>Prune affected branches to improve airflow.</p>
+            </li>
+            <li class="flex gap-3">
+                <span class="text-green-600 font-bold">✔</span>
+                <p>Monitor nearby trees weekly for symptoms.</p>
+            </li>
+        </ul>
+    </section>
+
+    <!-- Preventive Measures -->
+    <section class="bg-white p-8 rounded-2xl shadow mb-10">
+        <h3 class="text-2xl font-semibold mb-6 text-primary">
+            🌱 Preventive Measures
+        </h3>
+
+        <ul class="space-y-4">
+            <li class="flex gap-3">
+                <span class="text-green-600 font-bold">✔</span>
+                <p>Adopt regular sanitation and field hygiene.</p>
+            </li>
+            <li class="flex gap-3">
+                <span class="text-green-600 font-bold">✔</span>
+                <p>Use disease-resistant cocoa varieties when replanting.</p>
+            </li>
+            <li class="flex gap-3">
+                <span class="text-green-600 font-bold">✔</span>
+                <p>Schedule routine farm inspections during rainy seasons.</p>
+            </li>
+        </ul>
+    </section>
+
+    <!-- Advisory -->
+    <section class="bg-light p-6 rounded-xl text-sm text-gray-700 mb-12">
+        <p>
+            ℹ️ These recommendations are generated using AI models and agronomic
+            best practices. Local conditions may vary. Contact an extension officer
+            for field-specific guidance.
+        </p>
+    </section>
+
+    <!-- Actions -->
+    <section class="flex flex-col md:flex-row gap-4 justify-center">
+        <a href="/farmer/dashboard"
+           class="bg-primary text-white px-8 py-3 rounded-md text-center hover:bg-secondary transition">
+            Back to Dashboard
+        </a>
+
+        <a href="/farmer/history"
+           class="border border-primary text-primary px-8 py-3 rounded-md text-center hover:bg-primary hover:text-white transition">
+            Save & View History
+        </a>
+    </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="bg-gray-900 text-gray-300 pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-4 grid gap-10 md:grid-cols-4">
+        <div>
+            <h4 class="text-white font-bold text-xl mb-4">CocoaCare</h4>
+            <p class="text-sm">
+                AI-driven recommendations for sustainable cocoa farming.
+            </p>
+        </div>
+
+        <div>
+            <h5 class="text-white font-semibold mb-4">Platform</h5>
+            <ul class="space-y-2 text-sm">
+                <li><a href="/features" class="hover:text-white">Features</a></li>
+                <li><a href="/about" class="hover:text-white">About</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h5 class="text-white font-semibold mb-4">Support</h5>
+            <ul class="space-y-2 text-sm">
+                <li><a href="/contact" class="hover:text-white">Contact</a></li>
+                <li><a href="/privacy-policy" class="hover:text-white">Privacy</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h5 class="text-white font-semibold mb-4">Account</h5>
+            <a href="/farmer/settings"
+               class="inline-block bg-primary px-5 py-2 rounded-md text-white hover:bg-secondary transition">
+                Profile Settings
+            </a>
+        </div>
+    </div>
+
+    <div class="border-t border-gray-700 mt-12 pt-6 text-center text-sm">
+        © 2026 CocoaCare. All rights reserved.
+    </div>
+</footer>
+
+<!-- ================= JS ================= -->
+<script>
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+    });
+</script>
+
+</body>
+</html>
